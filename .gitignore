@@ -54,3 +54,8 @@ data/MEAD_test_text.pth
 data/MEAD_train_text.pth
 data/ResNet50/
 logs/
+
+# local/downloaded artifacts
+pretrained/
+*.ckpt
+.env

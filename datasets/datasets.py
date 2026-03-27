@@ -22,6 +22,11 @@ class SpectreDataset(Dataset):
         else:
             self.scale = 1.6
 
+    def _require_path(self, path_value, name):
+        if not path_value:
+            raise ValueError(f"Missing dataset path for {name}. Set it in config.py or via CLI/config override.")
+        return path_value
+
     def crop_face(self, frame, landmarks, scale=1.0):
         left = np.min(landmarks[:, 0])
         right = np.max(landmarks[:, 0])
@@ -83,11 +88,13 @@ class SpectreDataset(Dataset):
                 wav = folder_path + ".wav"
             else: # during test mode for other datasets
                 if 'MEAD' in self.landmarks_path:
-                    folder_path = os.path.join("/gpu-data3/filby/MEAD/rendered/train/MEAD/images", sample[0])
+                    mead_images_path = self._require_path(getattr(self.cfg, "MEAD_images_path", ""), "MEAD_images_path")
+                    folder_path = os.path.join(mead_images_path, sample[0])
                     frame = cv2.imread(os.path.join(folder_path,"%06d.png"%(frame_idx)))
                     wav = folder_path.replace("images","wavs") + ".wav"
                 else:
-                    folder_path = os.path.join("/gpu-data3/filby/EAVTTS/TCDTIMIT_preprocessed/images", sample[0])
+                    tcd_images_path = self._require_path(getattr(self.cfg, "TCDTIMIT_images_path", ""), "TCDTIMIT_images_path")
+                    folder_path = os.path.join(tcd_images_path, sample[0])
                     frame = cv2.imread(os.path.join(folder_path,"%06d.png"%(frame_idx)))
                     wav = folder_path.replace("images","wavs") + ".wav"
 

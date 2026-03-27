@@ -12,7 +12,9 @@ def get_datasets_MEAD(config=None):
 
 
 def get_datasets_TCDTIMIT(config=None):
-    tcd_root = "/gpu-data3/filby/EAVTTS"
+    tcd_root = getattr(config, "TCD_root", "") if config is not None else ""
+    if not tcd_root:
+        raise ValueError("Missing TCD_root. Set cfg.dataset.TCD_root before loading TCDTIMIT.")
 
     landmarks_path = "../Visual_Speech_Recognition_for_Multiple_Languages/landmarks/TCDTIMIT_images_25fps"
 

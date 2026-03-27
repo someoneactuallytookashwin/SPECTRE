@@ -8,7 +8,7 @@ import os
 
 cfg = CN()
 
-cfg.project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), 'src', '..'))
+cfg.project_dir = os.path.abspath(os.path.dirname(__file__))
 cfg.device = 'cuda'
 cfg.device_ids = '0'
 
@@ -51,14 +51,18 @@ cfg.model.temporal = True
 # Options for Dataset
 # ---------------------------------------------------------------------------- #
 cfg.dataset = CN()
-cfg.dataset.LRS3_path = "/gpu-data3/filby/LRS3"
-cfg.dataset.LRS3_landmarks_path = "../Visual_Speech_Recognition_for_Multiple_Languages/landmarks/LRS3/LRS3_landmarks"
-
-cfg.dataset.LRS3_path = "/gpu-data3/filby/LRS3"
-cfg.dataset.LRS3_landmarks_path = "../Visual_Speech_Recognition_for_Multiple_Languages/landmarks/LRS3/LRS3_landmarks"
-
-cfg.dataset.LRS3_path = "/gpu-data3/filby/LRS3"
-cfg.dataset.LRS3_landmarks_path = "../Visual_Speech_Recognition_for_Multiple_Languages/landmarks/LRS3/LRS3_landmarks"
+cfg.dataset.LRS3_path = ""
+cfg.dataset.LRS3_landmarks_path = os.path.join(
+    cfg.project_dir,
+    "external",
+    "Visual_Speech_Recognition_for_Multiple_Languages",
+    "landmarks",
+    "LRS3",
+    "LRS3_landmarks",
+)
+cfg.dataset.MEAD_images_path = ""
+cfg.dataset.TCDTIMIT_images_path = ""
+cfg.dataset.TCD_root = ""
 
 cfg.dataset.batch_size = 1
 cfg.dataset.K = 20
@@ -121,6 +125,9 @@ def parse_args():
     parser.add_argument('--output_dir', type=str, help='output path')
     parser.add_argument('--LRS3_path', default=None, type=str, help='path to LRS3 dataset')
     parser.add_argument('--LRS3_landmarks_path', default=None, type=str, help='path to LRS3 landmarks')
+    parser.add_argument('--MEAD_images_path', default=None, type=str, help='path to MEAD images root')
+    parser.add_argument('--TCDTIMIT_images_path', default=None, type=str, help='path to TCDTIMIT images root')
+    parser.add_argument('--TCD_root', default=None, type=str, help='path to TCDTIMIT root')
     parser.add_argument('--model_path', default=None, help='path to pretrained model')
     parser.add_argument('--batch-size', type=int, default=1, help='the batch size')
     parser.add_argument('--epochs', type=int, default=6, help='number of epochs to train for')
@@ -172,6 +179,15 @@ def parse_args():
 
     if args.LRS3_landmarks_path is not None:
         cfg.dataset.LRS3_landmarks_path = args.LRS3_landmarks_path
+
+    if args.MEAD_images_path is not None:
+        cfg.dataset.MEAD_images_path = args.MEAD_images_path
+
+    if args.TCDTIMIT_images_path is not None:
+        cfg.dataset.TCDTIMIT_images_path = args.TCDTIMIT_images_path
+
+    if args.TCD_root is not None:
+        cfg.dataset.TCD_root = args.TCD_root
 
     cfg.model.backbone = args.backbone
 

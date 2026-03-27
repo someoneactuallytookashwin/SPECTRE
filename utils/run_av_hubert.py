@@ -120,9 +120,11 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--videos", type=str, required=True, help="path to videos (regex style)")
-    parser.add_argument("--LRS3_path", type=str, default="/gpu-data3/filby/LRS3", help="path to LRS3")
+    parser.add_argument("--LRS3_path", type=str, default="", help="path to LRS3 root (must contain test/)")
 
     args = parser.parse_args()
+    if not args.LRS3_path:
+        raise ValueError("Missing --LRS3_path. Provide the local LRS3 root path.")
 
     video_list = glob.glob(args.videos)
 
@@ -138,7 +140,7 @@ if __name__ == "__main__":
         subject = video_name.split("_")[1]
         clip = video_name.split("_")[2].replace(".avi", ".txt")
 
-        text = open(os.path.join(f"/{args.LRS3_path}/test/", subject,clip)).readlines()[0].replace("Text:","").strip()
+        text = open(os.path.join(args.LRS3_path, "test", subject, clip)).readlines()[0].replace("Text:","").strip()
         transcriptions.append(text)
 
     # if running on TCDTIMIT uncomment the following:

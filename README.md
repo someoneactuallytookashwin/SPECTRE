@@ -34,7 +34,7 @@ Implementation:
 ## Installation
 Clone the repo and its submodules:
 ```bash
-!git clone --recurse-submodules -j4 https://github.com/dushyantsinghpawar/SPECTRE
+!git clone --recurse-submodules -j4 https://github.com/someoneactuallytookashwin/SPECTRE.git
 %cd SPECTRE
 ```  
 
@@ -113,6 +113,25 @@ Download the FLAME model and the pretrained SPECTRE model, you mau need to creat
 ```bash
 !pip install gdown
 !bash quick_install.sh "<user_name>" "<password>"
+```
+
+## Public GitHub checklist
+
+If you want to publish this project, make sure the repo is sanitized first:
+
+- Never commit real credentials in notebooks/scripts (keep placeholders only).
+- Keep FLAME assets and downloaded checkpoints local (`data/FLAME2020`, `pretrained/`).
+- Use local paths for datasets through config/CLI overrides (do not hardcode cluster paths).
+- Keep submodules and clone with `--recurse-submodules`.
+
+Typical push flow:
+
+```bash
+git add -A
+git commit -m "Sanitize project for public release"
+git branch -M main
+git remote add origin <your-repo-url>
+git push -u origin main
 ```
 
 ## Demo

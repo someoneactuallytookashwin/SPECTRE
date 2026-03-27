@@ -673,6 +673,7 @@ class Trainer(object):
 
         if 'TCDTIMIT' in self.cfg.test_datasets:
             from datasets.extra_datasets import get_datasets_TCDTIMIT
+            self.cfg.dataset.TCD_root = getattr(self.cfg.dataset, "TCD_root", "")
             _, _, test_dataset_TCDTIMIT = get_datasets_TCDTIMIT(self.cfg.dataset)
             self.test_datasets.append(test_dataset_TCDTIMIT)
 
